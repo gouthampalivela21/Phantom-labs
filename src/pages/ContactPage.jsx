@@ -84,10 +84,6 @@ export default function ContactPage() {
       <section className="booking-intro" aria-labelledby="booking-title">
         <div className="booking-intro__eyebrow-row">
           <p className="booking-kicker">Creative brief / portraiture</p>
-          <div className="booking-category">
-            <span>Portraits</span>
-            <Link to="/portraits">Switch category</Link>
-          </div>
         </div>
         <h1 id="booking-title">The quiet art of being seen.</h1>
         <p className="booking-intro__copy">
