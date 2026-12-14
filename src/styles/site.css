@@ -1095,3 +1095,17 @@ a { color: inherit; }
     margin: 0;
   }
 }
+
+/* Keep the portrait headline clear of the fixed mobile header and fully readable. */
+@media (max-width: 700px) {
+  .portrait-image-overlay {
+    inset: 50px 0 0;
+    justify-content: center;
+    padding: 24px 22px;
+  }
+
+  .portrait-image-overlay h2 {
+    max-width: 13ch;
+    line-height: 1;
+  }
+}
