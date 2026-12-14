@@ -1081,3 +1081,17 @@ a { color: inherit; }
   .portrait-image-overlay { padding: 15vh 24px 24px; }
   .portrait-image-overlay h2 { font-size: clamp(44px, 13vw, 76px); }
 }
+
+/* Keep the two full-screen portrait moments within one mobile viewport below the fixed nav. */
+@media (max-width: 700px) {
+  .portrait-image-long {
+    height: calc(100dvh - 50px);
+    min-height: 0;
+  }
+
+  .full-screen-frame {
+    height: calc(100dvh - 50px);
+    min-height: 0;
+    margin: 0;
+  }
+}
