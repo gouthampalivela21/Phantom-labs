@@ -4,11 +4,9 @@ const collectionCards = [
   { image: "collection-character.jpg", alt: "Portrait in a warm, softly lit interior", title: "Character", description: "Portraits with depth and perspective." },
   { image: "collection-light.jpg", alt: "Portrait shaped by soft natural light", title: "Light", description: "The mood that reveals what’s real." },
   { image: "collection-presence.jpg", alt: "Portrait conveying a quiet sense of presence", title: "Presence", description: "A sense of self, made tangible." },
-  { image: "collection-movement.jpg", alt: "Portrait study exploring natural movement", title: "Movement", description: "A study in gesture, rhythm and grace." },
   { image: "collection-detail.jpg", alt: "Close portrait study focused on small details", title: "Detail", description: "The quiet details that make a portrait yours." },
   { image: "collection-memory.jpg", alt: "Portrait preserving a personal moment", title: "Memory", description: "Moments made lasting, held in a frame." },
   { image: "collection-expression.jpg", alt: "Portrait study centered on a thoughtful expression", title: "Expression", description: "A passing expression, held in time." },
-  { image: "collection-stillness.jpg", alt: "Quiet portrait in a calm, softly lit setting", title: "Stillness", description: "A little room to pause and simply be." },
   { image: "collection-connection.jpg", alt: "Portrait capturing a close personal connection", title: "Connection", description: "The subtle ties that bring us closer." },
 ];
 
