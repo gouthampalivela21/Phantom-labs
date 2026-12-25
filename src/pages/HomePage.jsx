@@ -213,7 +213,13 @@ export default function HomePage({ collection, images = {} }) {
         </figure>
       </section>
 
-      <div className="portrait-image-divider" aria-hidden="true" />
+      {!collection ? (
+        <section className="quote-strip quote-strip--before-portrait" aria-label="A note on portraits">
+          <blockquote>“There’s a moment when you forget the camera. That’s the one we keep.”</blockquote>
+        </section>
+      ) : (
+        <div className="portrait-image-divider" aria-hidden="true" />
+      )}
       <section className="portrait-image-long" aria-labelledby="portrait-image-title">
         <img {...photo("portrait-feature.jpg", "A portrait in a softly lit traditional interior")} loading="lazy" />
         <div className="portrait-image-overlay">
@@ -284,23 +290,8 @@ export default function HomePage({ collection, images = {} }) {
       </section>
 
       <section className="full-screen-frame" aria-label="Full-screen portrait photograph">
-        <img {...photo("closing-portrait.jpg", "Portrait in a softly lit traditional interior")} loading="lazy" />
+        <img {...photo("closing-portrait.jpg", "A woman in a green sari reading outdoors")} loading="lazy" />
       </section>
-
-      {!collection && (
-        <section className="women-between-poses" aria-labelledby="women-between-poses-title">
-          <div className="women-between-poses__copy">
-            <h2 id="women-between-poses-title">Room to be <em>yourself</em></h2>
-            <p>At Phantom Labs, some of our favorite frames happen between poses. A laugh or a passing glance can say more than a carefully held pose.</p>
-          </div>
-          <div className="women-between-poses__portrait">
-            <img
-              {...photo("between-poses/portrait.jpg", "A woman smiling as she brushes her hair back outdoors")}
-              loading="lazy"
-            />
-          </div>
-        </section>
-      )}
     </main>
   );
 }
