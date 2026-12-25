@@ -2,10 +2,11 @@ import { useState } from "react";
 import { NavLink } from "react-router-dom";
 
 const links = [
-  { label: "WOMAN", to: "/women" },
+  { label: "WOMEN", to: "/women" },
   { label: "COUPLE", to: "/couple" },
   { label: "KIDS", to: "/kids" },
   { label: "MAN", to: "/man" },
+  { label: "SHOP", to: "/shop" },
   { label: "CONTACT", to: "/contact" },
 ];
 

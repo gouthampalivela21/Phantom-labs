@@ -5,7 +5,7 @@ import react from "@vitejs/plugin-react";
 
 function collectionPhotos() {
   const id = "virtual:collection-photos";
-  const folders = ["couple", "kids", "man"];
+  const folders = ["couple", "kids", "man", "shop"];
   const directories = folders.map(folder => resolve("public/assets", folder));
   return {
     name: "collection-photos",

@@ -1,12 +1,14 @@
 import { useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
+import collectionImages from "../collectionImages.js";
 import "../styles/collections-landing.css";
 
 const collections = [
-  { title: "WOMAN", className: "woman", href: "/women" },
+  { title: "WOMEN", className: "woman", href: "/women" },
   { title: "COUPLE", className: "couple", href: "/couple" },
   { title: "KIDS", className: "kids", href: "/kids" },
   { title: "MAN", className: "man", href: "/man" },
+  { title: "SHOP", className: "shop", href: "/shop" },
 ];
 
 export default function CollectionsLanding({ galleryOnly = false }) {
@@ -97,7 +99,7 @@ export default function CollectionsLanding({ galleryOnly = false }) {
       gallery.style.opacity = String(reduceMotion.matches ? fade : 1);
       cards.forEach((card, index) => {
         const direction = index < 2 ? -1 : 1;
-        const entry = reduceMotion.matches ? 1 : ease((progress - [0.06, 0.16, 0.39, 0.49][index]) / 0.46);
+        const entry = reduceMotion.matches ? 1 : ease((progress - [0.06, 0.16, 0.39, 0.49, 0.54][index]) / 0.46);
         card.inert = entry === 0 || (reduceMotion.matches && fade === 0);
         card.style.opacity = String(ease(entry));
         card.style.setProperty("--entry", String(entry));
@@ -193,12 +195,15 @@ export default function CollectionsLanding({ galleryOnly = false }) {
         {!galleryOnly && <canvas className="collections-landing__wordmark" ref={canvasRef} aria-hidden="true" />}
         <section className="collections-landing__grid" ref={galleryRef} aria-label="Collections" aria-hidden={!galleryOnly}>
           {collections.map((collection) => {
+            const image = collection.href === "/shop"
+              ? collectionImages.shop["hero-portrait.jpg"]
+              : collection.href.slice(1) + "/hero-portrait.jpg";
             const content = <>
-              <img
-                className="collection-entry__image"
-                src={`/assets${collection.href}/hero-portrait.jpg`}
-                alt=""
-              />
+              {image ? (
+                <img className="collection-entry__image" src={`/assets/${image}`} alt="" />
+              ) : (
+                <span className="collection-entry__image" aria-hidden="true" />
+              )}
               <span className="collection-entry__title">{collection.title}</span>
             </>;
             const className = `collection-entry collection-entry--${collection.className}`;

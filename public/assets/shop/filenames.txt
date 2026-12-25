@@ -1,0 +1,1 @@
+To display a Shop collection card image, place a JPEG named hero-portrait.jpg in this folder.

@@ -6,7 +6,7 @@ import PlaceholderPage from "./pages/PlaceholderPage.jsx";
 import ContactPage from "./pages/ContactPage.jsx";
 import CollectionsLanding from "./pages/CollectionsLanding.jsx";
 
-const comingSoonPaths = ["/couple", "/kids", "/man"];
+const comingSoonPaths = ["/couple", "/kids", "/man", "/shop"];
 
 export default function App() {
   const { pathname } = useLocation();

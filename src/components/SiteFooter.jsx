@@ -1,8 +1,11 @@
 import { NavLink } from "react-router-dom";
 
 const footerLinks = [
-  { label: "Home", to: "/", end: true },
-  { label: "Contact", to: "/contact" },
+  { label: "Women", to: "/women" },
+  { label: "Couple", to: "/couple" },
+  { label: "Kids", to: "/kids" },
+  { label: "Man", to: "/man" },
+  { label: "Shop", to: "/shop" },
 ];
 
 export default function SiteFooter() {
@@ -13,8 +16,8 @@ export default function SiteFooter() {
           <img src="/assets/phantom-labs-wordmark.png" alt="Phantom Labs" />
         </NavLink>
         <nav className="site-footer__nav" aria-label="Footer navigation">
-          {footerLinks.map(({ label, to, end }) => (
-            <NavLink key={to} to={to} end={end}>{label}</NavLink>
+          {footerLinks.map(({ label, to }) => (
+            <NavLink key={to} to={to}>{label}</NavLink>
           ))}
         </nav>
         <p className="site-footer__tagline">Visual Stories, Framed Differently.</p>

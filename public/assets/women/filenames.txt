@@ -40,3 +40,10 @@ split-gallery/right-01.jpg
 split-gallery/right-02.jpg
 split-gallery/right-03.jpg
 split-gallery/right-04.jpg
+
+Grace in daylight
+editorial/background.jpg
+editorial/portrait.jpg
+
+Room to be yourself
+between-poses/portrait.jpg

@@ -255,6 +255,30 @@ export default function HomePage({ collection, images = {} }) {
         </div>
       </section>
 
+      {!collection && (
+        <section className="women-editorial" aria-labelledby="women-editorial-title">
+          <img
+            className="women-editorial__backdrop"
+            {...photo("editorial/background.jpg", "")}
+            loading="lazy"
+          />
+          <div className="women-editorial__panels">
+            <div className="women-editorial__copy">
+              <h2 id="women-editorial-title">
+                <span>Grace</span> in daylight
+              </h2>
+              <p>A magenta sari, silver earrings, and a steady gaze. At Phantom Labs, we use natural light to make portraits that feel distinctly yours.</p>
+            </div>
+            <figure className="women-editorial__portrait">
+              <img
+                {...photo("editorial/portrait.jpg", "A woman in a magenta sari and silver earrings stands outdoors")}
+                loading="lazy"
+              />
+            </figure>
+          </div>
+        </section>
+      )}
+
       <section className="quote-strip" aria-label="Studio motto">
         <blockquote>“Create | Capture | Cherish”</blockquote>
       </section>
@@ -262,6 +286,21 @@ export default function HomePage({ collection, images = {} }) {
       <section className="full-screen-frame" aria-label="Full-screen portrait photograph">
         <img {...photo("closing-portrait.jpg", "Portrait in a softly lit traditional interior")} loading="lazy" />
       </section>
+
+      {!collection && (
+        <section className="women-between-poses" aria-labelledby="women-between-poses-title">
+          <div className="women-between-poses__copy">
+            <h2 id="women-between-poses-title">Room to be <em>yourself</em></h2>
+            <p>At Phantom Labs, some of our favorite frames happen between poses. A laugh or a passing glance can say more than a carefully held pose.</p>
+          </div>
+          <div className="women-between-poses__portrait">
+            <img
+              {...photo("between-poses/portrait.jpg", "A woman smiling as she brushes her hair back outdoors")}
+              loading="lazy"
+            />
+          </div>
+        </section>
+      )}
     </main>
   );
 }

@@ -839,7 +839,7 @@ a { color: inherit; }
 }
 .site-footer__brand { display: block; width: 210px; height: 54px; }
 .site-footer__brand img { width: 100%; height: 100%; object-fit: contain; filter: invert(1); }
-.site-footer__nav { display: flex; gap: clamp(24px, 3vw, 54px); padding-top: 10px; }
+.site-footer__nav { display: flex; flex-wrap: wrap; gap: clamp(24px, 3vw, 54px); padding-top: 10px; }
 .site-footer__nav a, .site-footer__contacts a { color: inherit; text-decoration: none; transition: color .2s ease; }
 .site-footer__nav a { font-size: 14px; }
 .site-footer__nav a:hover, .site-footer__contacts a:hover { color: #fff; }
@@ -1135,4 +1135,155 @@ a { color: inherit; }
   .kids-gallery__caption h1 { font-size: 27vw; }
   .kids-gallery__caption > div { margin-left: auto; }
   .kids-gallery__caption p { max-width: 74vw; }
+}
+
+.women-editorial {
+  --editorial-paper: #f4f0e8;
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  padding: clamp(48px, 10svh, 128px) clamp(16px, 5vw, 72px);
+  background: #292420;
+}
+
+.women-editorial__backdrop,
+.women-editorial::before {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.women-editorial__backdrop {
+  z-index: -2;
+  object-fit: cover;
+  object-position: center 42%;
+}
+
+.women-editorial::before {
+  z-index: -1;
+  background: rgb(22 17 13 / .58);
+  content: "";
+}
+
+.women-editorial__panels {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(8px, 1.45vw, 22px);
+  width: min(100%, 720px);
+  min-height: clamp(440px, 72svh, 680px);
+}
+
+.women-editorial__copy,
+.women-editorial__portrait {
+  background: var(--editorial-paper);
+}
+
+.women-editorial__copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 36px;
+  padding: clamp(24px, 4vw, 54px) clamp(16px, 3vw, 38px);
+}
+
+.women-editorial h2 {
+  margin: 0;
+  font: 400 clamp(24px, 4vw, 54px)/.98 var(--serif);
+  letter-spacing: -.045em;
+  text-transform: uppercase;
+}
+
+.women-editorial h2 span {
+  display: block;
+  margin-bottom: .06em;
+  font-family: "Snell Roundhand", "Apple Chancery", var(--serif);
+  font-size: 1.8em;
+  font-style: italic;
+  line-height: 1.02;
+  text-transform: none;
+}
+
+.women-editorial p {
+  max-width: 31ch;
+  margin: 0;
+  font-size: clamp(13px, 1.2vw, 17px);
+  line-height: 1.45;
+}
+
+.women-editorial__portrait {
+  position: relative;
+  margin: 0;
+  border: clamp(5px, .9vw, 13px) solid var(--editorial-paper);
+}
+
+.women-editorial__portrait img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 55% center;
+}
+
+@media (max-width: 540px) {
+  .women-editorial__panels { min-height: 350px; }
+  .women-editorial__copy { padding: 24px 12px 16px; }
+  .women-editorial h2 { font-size: clamp(19px, 5.6vw, 30px); }
+}
+
+.women-between-poses {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  min-height: clamp(460px, 72svh, 760px);
+  margin: clamp(24px, 4vw, 64px) var(--divider-inset);
+  background: #f1ece7;
+}
+
+.women-between-poses__copy {
+  align-self: center;
+  padding: clamp(26px, 5vw, 94px);
+}
+
+.women-between-poses h2 {
+  max-width: 9ch;
+  margin: 0;
+  font: 400 clamp(46px, 6vw, 98px)/.94 var(--serif);
+  letter-spacing: -.055em;
+}
+
+.women-between-poses h2 em { font-weight: inherit; }
+
+.women-between-poses p {
+  max-width: 37ch;
+  margin: clamp(20px, 3vw, 34px) 0 0;
+  color: #514a46;
+  font: 400 clamp(14px, 1.25vw, 18px)/1.6 var(--sans);
+}
+
+.women-between-poses__portrait {
+  position: relative;
+  overflow: hidden;
+  background: #3c3836;
+}
+
+.women-between-poses__portrait img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 66% 45%;
+}
+
+@media (max-width: 640px) {
+  .women-between-poses {
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 0;
+    margin-inline: 16px;
+  }
+
+  .women-between-poses__portrait { aspect-ratio: 4 / 5; }
 }

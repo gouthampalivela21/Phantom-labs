@@ -38,7 +38,7 @@
 .collections-landing__grid {
   display: grid;
   width: min(86vw, 190svh, 1600px);
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   align-items: center;
   gap: min(3vw, 6vh);
   opacity: 1;
@@ -59,6 +59,7 @@
 .collection-entry:nth-child(2) { --rest: 10svh; }
 .collection-entry:nth-child(3) { --rest: -10svh; }
 .collection-entry:nth-child(4) { --rest: 4svh; }
+.collection-entry--shop { --rest: -5svh; }
 
 .collection-entry__image {
   display: block;
@@ -86,13 +87,20 @@
 
 @media (max-aspect-ratio: 1/1) {
   .collections-landing__grid {
-    width: min(88vw, 54svh);
+    width: min(88vw, 40svh);
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 4svh 5vw;
+    gap: 2.8svh 5vw;
   }
 
   .collection-entry:nth-child(odd) { --rest: -2svh; }
   .collection-entry:nth-child(even) { --rest: 2svh; }
+
+  .collection-entry--shop:nth-child(odd) {
+    --rest: 0svh;
+    grid-column: 1 / -1;
+    width: calc((100% - 5vw) / 2);
+    justify-self: center;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
