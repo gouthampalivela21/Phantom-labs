@@ -230,6 +230,13 @@ a { color: inherit; }
   border-bottom: 1px solid var(--rule);
 }
 
+.placeholder-page--coming-soon {
+  min-height: calc(100dvh - var(--page-header-offset));
+  align-items: center;
+  border-bottom: 0;
+  text-align: center;
+}
+
 .placeholder-page h1 {
   margin: 0;
   font-family: var(--serif);
@@ -510,10 +517,13 @@ a { color: inherit; }
 .site-nav a { padding: 8px 0; }
 
 /* Keep the existing navbar fixed above the page content. */
-#root { padding-top: 48px; }
+#root {
+  --page-header-offset: 48px;
+  padding-top: var(--page-header-offset);
+}
 .site-header { position: fixed; z-index: 100; top: 0; right: 0; left: 0; }
 @media (max-width: 760px) {
-  #root { padding-top: 50px; }
+  #root { --page-header-offset: 50px; }
 }
 
 /* Portrait session brief and review flow. */
@@ -606,7 +616,7 @@ a { color: inherit; }
   .booking-review__row dd { max-width:64%; }
 }
 .header-cta { gap: 8px; padding: 6px 0 6px 12px; font-size: 12px; }
-.header-cta__arrow { font-size: 16px; }
+.header-cta__arrow { order: -1; font-size: 16px; transform: translateY(-2px); }
 @media (max-width: 760px) {
   .site-header { min-height: 50px; }
   .wordmark { width: 138px; height: 32px; }
@@ -637,34 +647,16 @@ a { color: inherit; }
 }
 
 
-/* Collection section from the supplied homepage reference. */
-.collection-section { margin: 0 12px; padding: 24px clamp(20px, 3vw, 42px) 26px; border-bottom: 0; }
-.collection-heading { display:flex; align-items:flex-end; justify-content:space-between; gap:24px; padding-top: 22px; border-top: 1px solid var(--rule); }
-.collection-heading > div:first-child { min-width:0; }
-.collection-heading .eyebrow { margin: 0 0 3px; }
-.collection-heading h2 { margin: 0 0 20px; font-family: var(--serif); font-size: clamp(36px, 4.2vw, 66px); font-weight: 400; letter-spacing: -.045em; line-height: 1.05; }
-.collection-controls { display:flex; flex:0 0 auto; align-items:center; gap:10px; padding-bottom:20px; color:var(--muted); font-size:11px; letter-spacing:.12em; }
-.collection-controls button,.portrait-studies__controls button { display:grid; width:34px; height:34px; place-items:center; border:1px solid rgba(31,28,24,.32); border-radius:50%; background:transparent; color:var(--ink); font-size:18px; cursor:pointer; transition:background .2s,color .2s; }
-.collection-controls button:hover,.portrait-studies__controls button:hover { background:var(--ink); color:var(--paper); }
-.collection-grid { display:flex; gap:clamp(18px, 2.6vw, 42px); overflow-x:auto; overscroll-behavior-x:contain; scroll-behavior:smooth; scroll-snap-type:x mandatory; scrollbar-width:none; -webkit-overflow-scrolling:touch; }
-.collection-grid::-webkit-scrollbar { display:none; }
-.collection-card { flex:0 0 calc((100% - 2 * clamp(18px, 2.6vw, 42px)) / 3); min-width:0; scroll-snap-align:start; }
-.collection-card img { display: block; width: 100%; aspect-ratio: 1.5 / 1; object-fit: cover; object-position: center 40%; border: 0; }
-.collection-card h3 { margin: 12px 0 3px; font-size: 12px; font-weight: 700; letter-spacing: .22em; line-height: 1.2; text-transform: uppercase; }
-.collection-card p { margin: 0; font-family: var(--serif); font-size: clamp(16px, 1.55vw, 23px); font-style: italic; line-height: 1.25; }
+
+.home-hero { border-bottom: 0; }
+
+.welcome-page { height: calc(100vh - 48px); min-height: 420px; overflow: hidden; padding: 0; background: #26251f; }
+.welcome-page > img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 38%; }
 @media (max-width: 700px) {
-  .collection-section { margin: 0 10px; padding: 18px 10px 20px; }
-  .collection-heading { flex-wrap:wrap; gap:0; padding-top:18px; }
-  .collection-heading > div:first-child { flex:1 1 100%; }
-  .collection-heading h2 { margin-bottom:12px; font-size:clamp(32px, 9vw, 46px); }
-  .collection-controls { margin-left:auto; padding-bottom:14px; }
-  .collection-grid { gap:18px; }
-  .collection-card { flex-basis:86%; }
-  .collection-card img { aspect-ratio:1.45 / 1; }
+  .welcome-page { height: calc(100svh - 50px); min-height: 360px; }
+  .welcome-page > img { object-position: center 35%; }
 }
 
-/* Keep the collection divider; remove the hero divider above it. */
-.home-hero { border-bottom: 0; }
 
 
 /* Centered quote strip below the collection. */
@@ -809,16 +801,6 @@ a { color: inherit; }
 
 /* Shared treatment for all full-width editorial section dividers. */
 :root { --divider-inset: clamp(24px, 3vw, 74px); }
-.collection-section { position: relative; }
-.collection-section::before {
-  position: absolute;
-  top: 24px;
-  right: var(--divider-inset);
-  left: var(--divider-inset);
-  border-top: 1px solid var(--rule);
-  content: "";
-}
-.collection-heading { border-top: 0; }
 .quote-strip { margin-right: var(--divider-inset); margin-left: var(--divider-inset); }
 .experience-section { border-bottom: 0; }
 .experience-section::before {
@@ -835,7 +817,6 @@ a { color: inherit; }
   content: "";
 }
 @media (max-width: 700px) {
-  .collection-section::before { top: 18px; }
   .quote-strip { margin-right: var(--divider-inset); margin-left: var(--divider-inset); }
   .experience-section::before,
   .experience-section::after { right: 14px; left: 14px; }
@@ -894,69 +875,13 @@ a { color: inherit; }
 }
 
 
-/* Paired portrait studies below the experience section. */
-.portrait-studies {
-  position: relative;
-  display: block;
-  margin: 0 12px;
-  padding: 28px clamp(24px, 3vw, 74px) 30px;
-}
-.portrait-studies::before,
-.portrait-studies::after {
-  position: absolute;
-  right: var(--divider-inset, clamp(24px, 3vw, 74px));
-  left: var(--divider-inset, clamp(24px, 3vw, 74px));
-  border-top: 1px solid var(--rule);
-  content: "";
-}
-.portrait-studies::before { top: 0; }
-.portrait-studies::after { bottom: 0; }
-.portrait-studies__controls { display:flex; align-items:center; justify-content:flex-end; gap:10px; margin-bottom:14px; color:var(--muted); font-size:11px; letter-spacing:.12em; }
-.portrait-studies__track { display:flex; gap:clamp(18px, 2vw, 32px); overflow-x:auto; overscroll-behavior-x:contain; scroll-behavior:smooth; scroll-snap-type:x mandatory; scrollbar-width:none; -webkit-overflow-scrolling:touch; }
-.portrait-studies__track::-webkit-scrollbar { display:none; }
-.portrait-study { flex:0 0 calc((100% - clamp(18px, 2vw, 32px)) / 2); min-width:0; scroll-snap-align:start; }
-.portrait-study img {
-  display: block;
-  width: 100%;
-  aspect-ratio: 1.9 / 1;
-  object-fit: cover;
-  object-position: center 35%;
-  border: 0;
-}
-.portrait-study h2 {
-  margin: 10px 0 2px;
-  font-family: var(--sans);
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: .22em;
-  line-height: 1.25;
-  text-transform: uppercase;
-}
-.portrait-study p {
-  margin: 0;
-  font-family: var(--serif);
-  font-size: clamp(15px, 1.35vw, 20px);
-  font-style: italic;
-  line-height: 1.3;
-}
-@media (max-width: 700px) {
-  .portrait-studies { margin: 0 10px; padding: 22px 14px 24px; }
-  .portrait-studies__track { gap:24px; }
-  .portrait-study { flex-basis:86%; }
-  .portrait-studies::before, .portrait-studies::after { right: 14px; left: 14px; }
-  .portrait-study img { aspect-ratio: 1.35 / 1; }
-}
-
-/* Avoid a doubled rule before the Create | Capture | Cherish strip. */
-.portrait-studies::after { display: none; }
-
 /* Align quote-strip rules with the shared inset used by section dividers. */
 .quote-strip {
   margin-right: calc(12px + var(--divider-inset, clamp(24px, 3vw, 74px)));
   margin-left: calc(12px + var(--divider-inset, clamp(24px, 3vw, 74px)));
 }
 
-/* Keep one shared divider between Experience and the portrait studies. */
+/* Let the studio motto supply the divider after Experience. */
 .experience-section::after { display: none; }
 
 
@@ -1108,4 +1033,106 @@ a { color: inherit; }
     max-width: 13ch;
     line-height: 1;
   }
+}
+
+#root:has(.kids-hero) {
+  --kids-header-height: 44px;
+  padding-top: var(--kids-header-height);
+}
+
+@media (max-width: 760px) {
+  #root:has(.kids-hero) { --kids-header-height: 50px; }
+}
+
+.kids-hero img {
+  display: block;
+  width: 100%;
+  height: calc(100vh - var(--kids-header-height));
+  height: calc(100dvh - var(--kids-header-height));
+  object-fit: cover;
+}
+
+
+/* Kids collection spread */
+.kids-gallery {
+  min-height: calc(100svh - var(--kids-header-height));
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+  background: #f7f7f7;
+  color: #111014;
+  padding-block: min(10vw, 14svh) 2.6vw;
+  gap: 7vw;
+}
+
+.kids-gallery__strip {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: calc((100% - 3.6vw) / 5);
+  column-gap: .9vw;
+  overflow: clip;
+  touch-action: pan-y pinch-zoom;
+  padding-block: 6vw 2vw;
+  margin-block: -6vw -2vw;
+  scrollbar-width: none;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.kids-gallery__strip:active { cursor: grabbing; }
+.kids-gallery__strip::-webkit-scrollbar { display: none; }
+.kids-gallery__strip img {
+  display: block;
+  width: 100%;
+  height: 24vw;
+  object-fit: cover;
+  border-radius: .75vw;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.kids-gallery__caption {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  padding-inline: 2.5vw;
+  text-align: right;
+}
+.kids-gallery__caption h1 {
+  margin: 0 0 0 -.055em;
+  font: 700 16vw/.76 var(--sans);
+  letter-spacing: -.075em;
+}
+.kids-gallery__caption a {
+  display: inline-block;
+  padding: .65em 1.35em;
+  font-size: clamp(12px, 1.45vw, 24px);
+  text-transform: uppercase;
+  text-decoration: none;
+  background: radial-gradient(circle at 2px 2px, currentColor 1px, transparent 1.5px)
+    0 0 / calc(100% - 4px) calc(100% - 4px);
+}
+.kids-gallery__caption a:hover { text-decoration: underline; }
+.kids-gallery__caption p {
+  max-width: 40vw;
+  margin: 1.25em 0 0;
+  color: #48474a;
+  font: 400 clamp(15px, 1.85vw, 32px)/1.45 var(--sans);
+  text-wrap: balance;
+}
+
+@media (max-width: 700px) {
+  .kids-gallery { min-height: auto; padding-block: 12vw 8vw; gap: 12vw; }
+  .kids-gallery__strip {
+    grid-auto-columns: 39vw;
+    column-gap: 2vw;
+    padding-block: 12vw 4vw;
+    margin-block: -10vw -4vw;
+  }
+  .kids-gallery__strip img { height: 49vw; border-radius: 1.5vw; }
+  .kids-gallery__caption { padding-inline: 5vw; flex-wrap: wrap; gap: 8vw; }
+  .kids-gallery__caption h1 { font-size: 27vw; }
+  .kids-gallery__caption > div { margin-left: auto; }
+  .kids-gallery__caption p { max-width: 74vw; }
 }

@@ -1,0 +1,18 @@
+Replace or add JPEGs in this folder using the exact filenames below.
+
+Top image
+hero-portrait.jpg
+
+Looping gallery, in order
+collection-character.jpg
+collection-light.jpg
+collection-presence.jpg
+collection-detail.jpg
+collection-memory.jpg
+collection-expression.jpg
+collection-connection.jpg
+
+Black-and-white story gallery
+story-01.jpg
+story-02.jpg
+story-03.jpg

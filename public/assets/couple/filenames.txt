@@ -1,0 +1,28 @@
+Replace or add JPEGs in this folder using the exact filenames below.
+
+Top image
+hero-portrait.jpg
+
+Collection cards, in order
+collection-character.jpg
+collection-light.jpg
+collection-presence.jpg
+collection-detail.jpg
+collection-memory.jpg
+collection-expression.jpg
+collection-connection.jpg
+
+Feature and approach
+portrait-feature.jpg
+approach-portrait.jpg
+
+Portrait studies, in order
+study-artist.jpg
+study-muse.jpg
+study-dreamer.jpg
+study-poet.jpg
+study-wanderer.jpg
+study-keeper.jpg
+
+Final image
+closing-portrait.jpg

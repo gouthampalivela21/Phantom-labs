@@ -2,15 +2,18 @@ import { useState } from "react";
 import { NavLink } from "react-router-dom";
 
 const links = [
-  { label: "Home", to: "/", end: true },
-  { label: "Contact", to: "/contact" },
+  { label: "WOMAN", to: "/women" },
+  { label: "COUPLE", to: "/couple" },
+  { label: "KIDS", to: "/kids" },
+  { label: "MAN", to: "/man" },
+  { label: "CONTACT", to: "/contact" },
 ];
 
 function Navigation({ mobile = false, onNavigate }) {
   return (
     <nav className={mobile ? "site-nav site-nav--mobile" : "site-nav site-nav--desktop"} aria-label="Main navigation">
       {links.map(({ label, to, end }) => (
-        <NavLink key={to} to={to} end={end} onClick={onNavigate}>
+        <NavLink key={label} to={to} end={end} onClick={onNavigate}>
           {label}
         </NavLink>
       ))}
@@ -31,9 +34,9 @@ export default function SiteHeader() {
       <Navigation />
 
       <div className="site-header__actions">
-        <NavLink className="header-cta" to="/contact">
-          <span>Start a Conversation</span>
-          <span className="header-cta__arrow" aria-hidden="true">→</span>
+        <NavLink className="header-cta" to="/collections">
+          <span>Collection</span>
+          <span className="header-cta__arrow" aria-hidden="true">←</span>
         </NavLink>
         <button
           className="menu-toggle"
@@ -50,9 +53,9 @@ export default function SiteHeader() {
 
       <div className={`mobile-nav-panel${menuOpen ? " is-open" : ""}`} id="mobile-navigation" aria-hidden={!menuOpen}>
         <Navigation mobile onNavigate={closeMenu} />
-        <NavLink className="header-cta header-cta--mobile" to="/contact" onClick={closeMenu}>
-          <span>Start a Conversation</span>
-          <span className="header-cta__arrow" aria-hidden="true">→</span>
+        <NavLink className="header-cta header-cta--mobile" to="/collections" onClick={closeMenu}>
+          <span>Collection</span>
+          <span className="header-cta__arrow" aria-hidden="true">←</span>
         </NavLink>
       </div>
     </header>

@@ -1,0 +1,42 @@
+Replace or add JPEGs in this folder using the exact filenames below.
+
+First screen (black-and-white intro)
+intro-portrait.jpg
+
+Original hero below the intro
+hero-portrait.jpg
+
+Collection cards, in order
+collection-character.jpg
+collection-light.jpg
+collection-presence.jpg
+collection-detail.jpg
+collection-memory.jpg
+collection-expression.jpg
+collection-connection.jpg
+
+Feature and approach
+portrait-feature.jpg
+approach-portrait.jpg
+
+Portrait studies, in order
+study-artist.jpg
+study-muse.jpg
+study-dreamer.jpg
+study-poet.jpg
+study-wanderer.jpg
+study-keeper.jpg
+
+Final image
+closing-portrait.jpg
+
+Women’s vertical gallery
+split-gallery/feature.jpg
+split-gallery/left-01.jpg
+split-gallery/left-02.jpg
+split-gallery/left-03.jpg
+split-gallery/left-04.jpg
+split-gallery/right-01.jpg
+split-gallery/right-02.jpg
+split-gallery/right-03.jpg
+split-gallery/right-04.jpg
