@@ -1,4 +1,5 @@
 import { useEffect, useRef } from "react";
+import { Link } from "react-router-dom";
 import "../styles/collections-landing.css";
 
 const collections = [
@@ -202,9 +203,9 @@ export default function CollectionsLanding({ galleryOnly = false }) {
             </>;
             const className = `collection-entry collection-entry--${collection.className}`;
             return (
-              <a className={className} href={collection.href} key={collection.title}>
+              <Link className={className} to={collection.href} key={collection.title}>
                 {content}
-              </a>
+              </Link>
             );
           })}
         </section>
